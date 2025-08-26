@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo Checklist</title>
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlRvRG8gQ2hlY2tsaXN0IiwKICAic2hvcnRfbmFtZSI6ICJUb0RvIiwKICAidGhlbWVfY29sb3IiOiAiIzY4ZDM5MSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgInN0YXJ0X3VybCI6ICIuLyIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBQVFBQUFBRUNBWUFBQUFCcFVBRUFBPSIsCiAgICAgICJzaXplcyI6ICIxNDh4MTQ4IiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIiwKICAgICAgInB1cmBvc2UiOiAmaXNjb24nCiAgICB9LAogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBQVFBQUFBRUNBWUFBQUFCcE1BRUFBPSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIiwKICAgICAgInB1cmBvc2UiOiAmaXNjb24nCiAgICB9LAogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBQVFBQUFBRUNBWUFBQUFCcE9BRUFBPSIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIiwKICAgICAgInB1cmBvc2UiOiAmaXNjb24nCiAgICB9CiAgXQp9">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background-color: #4a5568;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .task-counter {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .add-task {
+            display: flex;
+            padding: 15px;
+            background-color: #f7fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .add-task input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        .add-task button {
+            background-color: #68d391;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .add-task button:hover {
+            background-color: #48bb78;
+        }
+        
+        .tasks {
+            list-style: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .task {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            transition: background-color 0.3s;
+        }
+        
+        .task:hover {
+            background-color: #f7fafc;
+        }
+        
+        .task-checkbox {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .task-checkbox.checked {
+            background-color: #68d391;
+            border-color: #68d391;
+        }
+        
+        .task-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+        }
+        
+        .task-text {
+            flex: 1;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .task.completed .task-text {
+            text-decoration: line-through;
+            color: #a0aec0;
+        }
+        
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #e53e3e;
+            cursor: pointer;
+            font-size: 18px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        
+        .delete-btn:hover {
+            opacity: 1;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #a0aec0;
+            font-style: italic;
+        }
+        
+        /* Scrollbar styling */
+        .tasks::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .tasks::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        .tasks::-webkit-scrollbar-thumb {
+            background: #c2c2c2;
+            border-radius: 4px;
+        }
+        
+        .tasks::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        
+        /* Asegurar que el body ocupa toda la altura */
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ToDo Checklist</h1>
+            <div class="task-counter" id="counter">0 tareas pendientes</div>
+        </div>
+        
+        <div class="add-task">
+            <input type="text" id="new-task" placeholder="Añadir una nueva tarea...">
+            <button id="add-button">Añadir</button>
+        </div>
+        
+        <ul class="tasks" id="task-list">
+            <!-- Las tareas se agregarán aquí dinámicamente -->
+        </ul>
+        
+        <div id="empty-state" class="empty-state">
+            No tienes tareas aún. ¡Añade una nueva tarea para comenzar!
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const newTaskInput = document.getElementById('new-task');
+            const addButton = document.getElementById('add-button');
+            const taskList = document.getElementById('task-list');
+            const counter = document.getElementById('counter');
+            const emptyState = document.getElementById('empty-state');
+            
+            // Cargar tareas del localStorage
+            let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            
+            // Función para actualizar el contador
+            function updateCounter() {
+                const pendingTasks = tasks.filter(task => !task.completed).length;
+                counter.textContent = `${pendingTasks} tarea${pendingTasks !== 1 ? 's' : ''} pendiente${pendingTasks !== 1 ? 's' : ''}`;
+            }
+            
+            // Función para guardar tareas en localStorage
+            function saveTasks() {
+                localStorage.setItem('tasks', JSON.stringify(tasks));
+                updateCounter();
+                checkEmptyState();
+            }
+            
+            // Función para verificar si hay tareas
+            function checkEmptyState() {
+                if (tasks.length === 0) {
+                    emptyState.style.display = 'block';
+                    taskList.style.display = 'none';
+                } else {
+                    emptyState.style.display = 'none';
+                    taskList.style.display = 'block';
+                }
+            }
+            
+            // Función para crear un nuevo elemento de tarea
+            function createTaskElement(taskObj) {
+                const li = document.createElement('li');
+                li.className = `task ${taskObj.completed ? 'completed' : ''}`;
+                li.dataset.id = taskObj.id;
+                
+                const checkbox = document.createElement('div');
+                checkbox.className = `task-checkbox ${taskObj.completed ? 'checked' : ''}`;
+                
+                const taskText = document.createElement('span');
+                taskText.className = 'task-text';
+                taskText.textContent = taskObj.text;
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.innerHTML = '&times;';
+                deleteBtn.setAttribute('title', 'Eliminar tarea');
+                
+                // Añadir elementos al li
+                li.appendChild(checkbox);
+                li.appendChild(taskText);
+                li.appendChild(deleteBtn);
+                
+                // Evento para marcar/desmarcar tarea como completada
+                checkbox.addEventListener('click', function() {
+                    taskObj.completed = !taskObj.completed;
+                    li.classList.toggle('completed');
+                    checkbox.classList.toggle('checked');
+                    saveTasks();
+                });
+                
+                // Evento para eliminar tarea
+                deleteBtn.addEventListener('click', function() {
+                    tasks = tasks.filter(task => task.id !== taskObj.id);
+                    li.remove();
+                    saveTasks();
+                });
+                
+                return li;
+            }
+            
+            // Función para añadir una nueva tarea
+            function addTask() {
+                const text = newTaskInput.value.trim();
+                if (text === '') return;
+                
+                const newTask = {
+                    id: Date.now(),
+                    text: text,
+                    completed: false
+                };
+                
+                tasks.push(newTask);
+                const taskElement = createTaskElement(newTask);
+                taskList.appendChild(taskElement);
+                
+                newTaskInput.value = '';
+                saveTasks();
+            }
+            
+            // Evento para añadir tarea con el botón
+            addButton.addEventListener('click', addTask);
+            
+            // Evento para añadir tarea con Enter
+            newTaskInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    addTask();
+                }
+            });
+            
+            // Cargar tareas existentes
+            tasks.forEach(task => {
+                const taskElement = createTaskElement(task);
+                taskList.appendChild(taskElement);
+            });
+            
+            // Actualizar contador e estado vacío
+            updateCounter();
+            checkEmptyState();
+            
+            // Hacer que la app sea instalable
+            let deferredPrompt;
+            
+            // Detectar si es una PWA instalable
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                // En una app real, mostrarías un botón para instalar
+            });
+            
+            // Soporte para theme-color
+            const metaThemeColor = document.createElement('meta');
+            metaThemeColor.name = 'theme-color';
+            metaThemeColor.content = '#68d391';
+            document.head.appendChild(metaThemeColor);
+        });
+        
+        // Service Worker para hacerla PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register(`
+                    data:text/javascript;base64,
+                    ${btoa(`
+                        const CACHE_NAME = 'todo-app-v1';
+                        const urlsToCache = [
+                            './',
+                        ];
+                        
+                        self.addEventListener('install', event => {
+                            event.waitUntil(
+                                caches.open(CACHE_NAME)
+                                    .then(cache => {
+                                        return cache.addAll(urlsToCache);
+                                    })
+                            );
+                        });
+                        
+                        self.addEventListener('fetch', event => {
+                            event.respondWith(
+                                caches.match(event.request)
+                                    .then(response => {
+                                        if (response) {
+                                            return response;
+                                        }
+                                        return fetch(event.request);
+                                    })
+                            );
+                        });
+                    `)}
+                `).catch(err => console.log('Error al registrar el Service Worker:', err));
+            });
+        }
+    </script>
+</body>
+</html>
